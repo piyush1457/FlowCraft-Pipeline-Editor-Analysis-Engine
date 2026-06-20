@@ -1,0 +1,267 @@
+/* index.css — VectorShift Obsidian Design System */
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --bg-canvas:      #090d10;
+  --bg-node:        rgba(13, 17, 23, 0.85);
+  --border:         #21262d;
+  --border-hover:   #444c56;
+  --accent:         #f0f6fc;
+  --accent-glow:    rgba(240, 246, 252, 0.1);
+  --text-primary:   #f0f6fc;
+  --text-secondary: #8b949e;
+  --text-muted:     #484f58;
+  --radius-card:    12px;
+  --radius-sm:      6px;
+  --shadow-card:    0 12px 32px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.03);
+  --transition:     0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #21262d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #30363d; }
+
+/* ── Base node hover lift & glassmorphism ── */
+.base-node {
+  background: linear-gradient(135deg, rgba(17, 24, 39, 0.6) 0%, rgba(9, 13, 20, 0.4) 100%) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+              0 0 16px -6px var(--node-color, rgba(255, 255, 255, 0.05)) !important;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition) !important;
+}
+.base-node:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+              0 0 24px -2px var(--node-color) !important;
+}
+
+/* Glassmorphic input fields within nodes */
+.base-node input,
+.base-node textarea,
+.base-node select {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 6px !important;
+  color: #f0f6fc !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+  transition: border-color var(--transition), box-shadow var(--transition) !important;
+}
+
+.base-node input:focus,
+.base-node textarea:focus,
+.base-node select:focus {
+  border-color: var(--node-color, #8b949e) !important;
+  box-shadow: 0 0 0 1px var(--node-color, #8b949e), 
+              0 0 10px -2px var(--node-color, #8b949e) !important;
+}
+
+/* Ensure select options are readable in native browser dropdowns */
+.base-node select option {
+  background-color: #161b22 !important;
+  color: #f0f6fc !important;
+}
+
+/* ── React Flow overrides ── */
+.react-flow__edge-path {
+  stroke-width: 2 !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #8b949e !important;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,0.15));
+}
+
+.react-flow__handle {
+  transition: transform 0.25s var(--transition), box-shadow 0.25s var(--transition) !important;
+}
+.react-flow__handle:hover {
+  transform: scale(1.3) !important;
+  box-shadow: 0 0 10px var(--node-color, #f0f6fc) !important;
+}
+
+.react-flow__controls {
+  background: rgba(13, 17, 23, 0.9) !important;
+  border: 1px solid #21262d !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6) !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid #21262d !important;
+  fill: #8b949e !important;
+  transition: fill 0.2s, background 0.2s !important;
+}
+.react-flow__controls-button:hover {
+  background: #21262d !important;
+  fill: #f0f6fc !important;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+
+.react-flow__minimap {
+  background: rgba(9, 13, 16, 0.95) !important;
+  border: 1px solid #21262d !important;
+  border-radius: 10px !important;
+}
+.react-flow__minimap-mask { fill: rgba(0, 0, 0, 0.75) !important; }
+
+.react-flow__attribution { display: none !important; }
+
+.react-flow__connection-path {
+  stroke: #8b949e !important;
+  stroke-dasharray: 4 !important;
+  stroke-width: 2 !important;
+}
+
+/* ── Input focus states ── */
+input:focus, textarea:focus, select:focus {
+  outline: none !important;
+  border-color: #8b949e !important;
+  box-shadow: 0 0 0 1px #8b949e !important;
+}
+
+/* ── Toolbar buttons ── */
+.node-btn {
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 76px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #21262d;
+  background: rgba(13, 17, 23, 0.7);
+  backdrop-filter: blur(8px);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  -webkit-backdrop-filter: blur(8px);
+}
+.node-btn:hover {
+  background: #21262d;
+  border-color: #444c56;
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.node-btn:hover .node-btn-label,
+.node-btn:hover .node-btn-icon {
+  color: var(--text-primary) !important;
+}
+.node-btn:active {
+  cursor: grabbing;
+  transform: scale(0.96);
+}
+.node-btn-icon {
+  font-size: 16px;
+  line-height: 1;
+  transition: color var(--transition);
+}
+.node-btn-label {
+  font-size: 9px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+
+/* ── Submit button ── */
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  background: #21262d;
+  color: #f0f6fc;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.submit-btn:hover {
+  background: #30363d;
+  border-color: #8b949e;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+}
+.submit-btn:active {
+  transform: scale(0.98);
+}
+.submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Modal overlay ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.25s ease;
+  pointer-events: auto;
+}
+.modal-card {
+  position: relative;
+  background: rgba(13, 17, 23, 0.95);
+  border: 1px solid #21262d;
+  border-radius: 12px;
+  padding: 20px 24px;
+  width: 360px;
+  max-width: 90vw;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fadeIn  { from { opacity: 0; }               to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
